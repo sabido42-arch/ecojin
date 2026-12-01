@@ -1,0 +1,467 @@
+/* ===== Colores de la tienda ===== */
+:root {
+    --verde-oscuro: #2f6b3a;
+    --verde: #3c8d4f;
+    --verde-claro: #e9f3e4;
+    --texto: #2b2b2b;
+    --blanco: #ffffff;
+}
+
+/* ===== Base ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--texto);
+    background-color: var(--verde-claro);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ===== Cabecera ===== */
+.cabecera {
+    background-color: var(--blanco);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 32px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.logo img {
+    height: 75px;
+}
+
+.menu {
+    display: flex;
+    gap: 24px;
+}
+
+.menu a {
+    color: var(--verde-oscuro);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.menu a:hover {
+    color: var(--verde);
+    text-decoration: underline;
+}
+
+/* ===== Contenido ===== */
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 16px;
+}
+
+h1 {
+    color: var(--verde-oscuro);
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+/* ===== Pie ===== */
+.pie {
+    background-color: var(--verde-oscuro);
+    color: var(--blanco);
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ===== Móvil ===== */
+@media (max-width: 700px) {
+    .cabecera {
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px 16px;
+    }
+
+    .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+    }
+}
+
+/* ===== Formularios ===== */
+.formulario {
+    display: flex;
+    /* cada elemento debajo del anterior */
+    flex-direction: column;
+    /* espacio entre elementos */
+    gap: 6px;
+    /* para que no ocupe toda la pantalla */
+    max-width: 400px;
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin: 0 auto;
+}
+
+.formulario .pista {
+    color: #666;
+    font-size: 0.85rem;
+}
+
+.formulario label {
+    font-weight: bold;
+    color: var(--verde-oscuro);
+    margin-top: 8px;
+}
+
+.formulario input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.formulario input:focus {
+    /* cuando el cliente está escribiendo */
+    outline: none;
+    border-color: var(--verde);
+}
+
+.formulario button {
+    margin-top: 15px;
+    padding: 12px;
+    background: var(--verde);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    /* manita al pasar el ratón */
+    cursor: pointer;
+}
+
+.formulario button:hover {
+    background: var(--verde-oscuro);
+}
+
+.formulario .ver-password {
+    font-weight: normal;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ===== Mensajes ===== */
+.mensaje {
+    max-width: 400px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin: 0 auto 15px;
+}
+
+.mensaje.exito {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.mensaje.error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.mensaje ul {
+    margin: 8px 0 0 20px;
+}
+
+/* ====Usuario conectado en el menú====*/
+
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: bold;
+    color: var(--verde-oscuro);
+}
+
+.icono-usuario {
+    /* para colocar el punto encima del muñequito */
+    position: relative;
+    font-size: 1.2rem;
+}
+
+.punto-verde {
+    /* se coloca respecto al muñequito */
+    position: absolute;
+    bottom: 0;
+    right: -2px;
+    width: 9px;
+    height: 9px;
+    background: #2ecc71;
+    border: 2px solid #fff;
+    /* lo convierte en un círculo */
+    border-radius: 50%;
+
+}
+
+/* =====Enlace entre login y registro =====*/
+.enlace-cuenta {
+    max-width: 400px;
+    /*centrado, como el formulario*/
+    margin: 15px auto;
+    text-align: center;
+}
+
+.enlace-cuenta a {
+    color: var(--verde);
+    font-weight: bold;
+}
+
+/* ===== Catálogo ===== */
+.catalogo {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.tarjeta img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+}
+
+.tarjeta {
+    background: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin: 0 auto;
+    text-align: center;
+}
+
+.tarjeta .precio {
+    color: var(--verde);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* ===== Filtro de categorías ===== */
+.filtro-categorias {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filtro-categorias a {
+    padding: 6px 14px;
+    border: 1px solid var(--verde);
+    border-radius: 20px;
+    background: #fff;
+    color: var(--verde);
+    text-decoration: none;
+}
+
+.sin-productos {
+    text-align: center;
+}
+
+.filtro-categorias a:hover {
+    background: var(--verde);
+    color: var(--blanco);
+}
+
+.filtro-categorias a.activa {
+    background: var(--verde);
+    color: var(--blanco);
+}
+
+/* ===== Carrito ===== */
+.tabla-carrito {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto 20px;
+    border-collapse: collapse;
+    background: var(--blanco);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.tabla-carrito th,
+.tabla-carrito td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.tabla-carrito img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
+.fila-total {
+    color: var(--verde);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.carrito-vacio {
+    text-align: center;
+}
+
+.carrito-vacio a {
+    padding: 6px 14px;
+    border: 1px solid var(--verde);
+    border-radius: 20px;
+    background: #fff;
+    color: var(--verde);
+    text-decoration: none;
+}
+
+.tabla-carrito th:first-child,
+.tabla-carrito td:first-child {
+    text-align: left;
+}
+
+.fila-total td:first-child {
+    text-align: right;
+}
+
+/* Icono del carrito con contador en el menú */
+
+.icono-carrito {
+    position: relative;
+    font-size: 1.2rem;
+}
+
+.contador {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background: var(--verde);
+    color: var(--blanco);
+    border-radius: 50%;
+    font-size: 0.7rem;
+    width: 18px;
+    height: 18px;
+    line-height: 18px;
+    text-align: center;
+}
+
+/* ===== Botones de cantidad del carrito ===== */
+.form-cantidad {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.form-cantidad button {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--verde);
+    border-radius: 50%;
+    background: var(--blanco);
+    color: var(--verde);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.form-cantidad button:hover {
+    background: var(--verde);
+    color: var(--blanco);
+}
+
+.form-cantidad .boton-papelera {
+    border: none;
+    background: none;
+    margin-left: 10px;
+}
+
+.form-cantidad .cantidad {
+    font-weight: bold;
+    min-width: 20px;
+}
+
+/*===== Pedido =====*/
+
+.form-carrito {
+    text-align: center;
+}
+
+.form-carrito button {
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: var(--verde);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.pedido-ok {
+    background: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin: 30px auto;
+    text-align: center;
+    max-width: 500px;
+}
+
+/*===== Botones generales (enlaces con aspecto de botón) =====*/
+
+.boton {
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: var(--verde);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.acciones-carrito {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.boton-secundario {
+    background: var(--blanco);
+    color: var(--verde);
+    border: 2px solid var(--verde);
+}
+
+/*===== Mis pedidos y detalle =====*/
+.datos-pedido {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.estado {
+    background: var(--blanco);
+    border: 1px solid var(--verde);
+    color: var(--verde);
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
