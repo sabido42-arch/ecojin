@@ -21,6 +21,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // password_verify compara la contraseña escrita con el hash guardado
     if ($usuario && password_verify($password, $usuario['password'])) {
 
+        // Cambiamos el id de sesión por uno nuevo y borramos el viejo (evita la fijación de sesión)
+        session_regenerate_id(true);
+
         // Guardamos sus datos en la sesión
         $_SESSION['id_usuario'] = $usuario['id_usuario'];
         $_SESSION['nombre'] = $usuario['nombre'];
