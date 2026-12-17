@@ -1,16 +1,5 @@
 <?php
-// index.php: panel de administración (solo puede entrar la administradora)
-require_once '../config/conexion.php';
-// ../ porque este archivo está dentro de la carpeta admin
-
-// Guardia: si no hay sesión o el rol no es admin, lo mandamos al login
-if (
-    !isset($_SESSION['id_usuario']) ||
-    $_SESSION['rol'] !== 'admin'
-) {
-    header('Location:../login.php');
-    exit;
-}
+require_once 'guardia.php';
 ?>
 
 <!DOCTYPE html>
