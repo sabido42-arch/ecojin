@@ -120,17 +120,28 @@ h1 {
     margin-top: 8px;
 }
 
-.formulario input {
+.formulario input,
+.formulario select,
+.formulario textarea {
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 6px;
     font-size: 1rem;
 }
 
-.formulario input:focus {
+.formulario input:focus,
+.formulario select:focus,
+.formulario textarea:focus {
     /* cuando el cliente está escribiendo */
     outline: none;
     border-color: var(--verde);
+}
+
+.formulario textarea {
+    /* 4 líneas de alto; el usuario solo puede estirarlo hacia abajo */
+    min-height: 90px;
+    resize: vertical;
+    font-family: inherit;
 }
 
 .formulario button {
@@ -295,6 +306,12 @@ h1 {
     border-collapse: collapse;
     background: var(--blanco);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Botones del panel encima de la tabla: mismo ancho y centrado que la tabla */
+.acciones-panel {
+    max-width: 800px;
+    margin: 0 auto 15px;
 }
 
 .tabla-carrito th,

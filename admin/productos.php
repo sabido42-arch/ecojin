@@ -1,4 +1,5 @@
 <?php
+
 /**
  * productos.php
  * Lista todos los productos de la tienda para la administradora,
@@ -6,7 +7,7 @@
  */
 require_once 'guardia.php';
 
-$sql= "SELECT productos.id_producto, productos.nombre, categorias.nombre AS categoria,
+$sql = "SELECT productos.id_producto, productos.nombre, categorias.nombre AS categoria,
 productos.precio, productos.stock, productos.activo FROM productos 
 JOIN categorias ON productos.id_categoria = categorias.id_categoria
 ORDER BY productos.nombre";
@@ -17,29 +18,29 @@ $productos = $consulta->fetchAll();
 require_once 'cabecera.php';
 ?>
 <h1>Productos</h1>
-
+<p class="acciones-panel"><a href="producto_nuevo.php" class="boton">+ Nuevo producto</a></p>
 
 <table class="tabla-carrito">
-        <tr>
-            <th>Nombre</th>
-            <th>Categoría</th>
-            <th>Precio</th>
-            <th>Stock</th>
-            <th>Estado</th>
-            <th>Acciones</th>
-        </tr>
-        <?php foreach ($productos as $producto): ?>
-            <!-- Una fila por producto; el estado se muestra 
+    <tr>
+        <th>Nombre</th>
+        <th>Categoría</th>
+        <th>Precio</th>
+        <th>Stock</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+    </tr>
+    <?php foreach ($productos as $producto): ?>
+        <!-- Una fila por producto; el estado se muestra 
              con un ternario 1 == Activo, 0 = De baja -->
-            <tr>
-                <td><?= htmlspecialchars($producto['nombre']) ?></td>
-                <td><?= htmlspecialchars($producto['categoria']) ?></td>
-                <td><?= number_format($producto['precio'], 2, ',', '.') ?> €</td>
-                <td><?= $producto['stock'] ?></td>
-                <td><?= $producto['activo'] == 1 ? 'Activo' : 'De baja'?></td>
-                <td></td>
-                </tr>
-        <?php endforeach; ?>
-    </table>
+        <tr>
+            <td><?= htmlspecialchars($producto['nombre']) ?></td>
+            <td><?= htmlspecialchars($producto['categoria']) ?></td>
+            <td><?= number_format($producto['precio'], 2, ',', '.') ?> €</td>
+            <td><?= $producto['stock'] ?></td>
+            <td><?= $producto['activo'] == 1 ? 'Activo' : 'De baja' ?></td>
+            <td></td>
+        </tr>
+    <?php endforeach; ?>
+</table>
 
 <?php require_once 'pie.php'; ?>
