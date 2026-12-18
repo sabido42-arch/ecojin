@@ -1,36 +1,10 @@
 <?php
 require_once 'guardia.php';
+require_once 'cabecera.php';
 ?>
-
-<!DOCTYPE html>
-<!-- Sesión iniciada por la administradora, nos lleva al panel de administración-->
-<html lang="es">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel de administración · Mary Carmen</title>
-    <link rel="stylesheet" href="../assets/css/estilos.css">
-</head>
-
-<body>
-    <header class="cabecera">
-        <a href="../index.php" class="logo">
-            <img src="../assets/img/logo.svg" alt="Mary Carmen - Limpieza ecológica">
-        </a>
-
-        <!-- Menú propio del panel -->
-        <nav class="menu">
-            <a href="../index.php">Ver la tienda</a>
-            <a href="../logout.php">Cerrar sesión</a>
-        </nav>
-    </header>
-    <main>
-        <h1>Panel de administración</h1>
-        <p>Hola, <?= htmlspecialchars($_SESSION['nombre']) ?>.
-            Desde aquí podrás gestionar los productos, los pedidos y las ofertas de la tienda.</p>
-        <p><em>(Las opciones del panel se programarán en el Incremento 2.)</em></p>
-    </main>
-</body>
-
-</html>
+<h1>Panel de administración</h1>
+<p>Hola, <?= htmlspecialchars($_SESSION['nombre']) ?>.
+    Desde aquí podrás gestionar los productos, los pedidos y las ofertas de la tienda.</p>
+<?php
+require_once 'pie.php';
+?>
