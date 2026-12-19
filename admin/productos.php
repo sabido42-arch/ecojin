@@ -38,7 +38,7 @@ require_once 'cabecera.php';
             <td><?= number_format($producto['precio'], 2, ',', '.') ?> €</td>
             <td><?= $producto['stock'] ?></td>
             <td><?= $producto['activo'] == 1 ? 'Activo' : 'De baja' ?></td>
-            <td></td>
+            <td><a href="producto_editar.php?id=<?= $producto['id_producto'] ?>">Editar</a></td>
         </tr>
     <?php endforeach; ?>
 </table>
