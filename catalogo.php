@@ -7,13 +7,14 @@ if (isset($_GET['categoria'])) {
 
     // Han pulsado una categoría: solo los productos de esa categoría
     $sql = "SELECT id_producto, nombre, precio, imagen FROM 
-productos WHERE id_categoria = ? ORDER BY nombre";
+productos WHERE id_categoria = ? AND activo = 1 ORDER BY nombre";
     $consulta = $pdo->prepare($sql);
     $consulta->execute([$_GET['categoria']]);
 } else {
 
     // No han pulsado ninguna (o han pulsado "Todas"): todos los productos
-    $sql = "SELECT id_producto, nombre, precio, imagen FROM productos ORDER BY nombre";
+    $sql = "SELECT id_producto, nombre, precio, imagen FROM productos 
+    WHERE activo = 1 ORDER BY nombre";
     $consulta = $pdo->prepare($sql);
     $consulta->execute();
 }

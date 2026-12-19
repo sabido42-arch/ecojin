@@ -16,7 +16,7 @@ $total = 0;
 // Recalculamos con los precios de la BD (no nos fiamos de lo que llega del navegador)
 foreach ($carrito as $id => $cantidad) {
   $sql = "SELECT id_producto, nombre, precio, imagen FROM productos 
-    WHERE id_producto= ?";
+    WHERE id_producto= ? AND activo = 1";
   $consulta = $pdo->prepare($sql);
   $consulta->execute([$id]);
   $producto = $consulta->fetch();
