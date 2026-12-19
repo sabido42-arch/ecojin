@@ -38,7 +38,13 @@ require_once 'cabecera.php';
             <td><?= number_format($producto['precio'], 2, ',', '.') ?> €</td>
             <td><?= $producto['stock'] ?></td>
             <td><?= $producto['activo'] == 1 ? 'Activo' : 'De baja' ?></td>
-            <td><a href="producto_editar.php?id=<?= $producto['id_producto'] ?>">Editar</a></td>
+            <td><a href="producto_editar.php?id=<?= $producto['id_producto'] ?>">Editar</a>
+                <!--Botón Dar de baja/Reactivar-->
+                <form method="post" action="producto_estado.php" class="form-carrito">
+                    <input type="hidden" name="id_producto" value="<?= $producto['id_producto'] ?>">
+                    <button type="submit"><?= $producto['activo'] == 1 ? 'Dar de baja' : 'Reactivar' ?></button>
+                </form>
+            </td>
         </tr>
     <?php endforeach; ?>
 </table>
