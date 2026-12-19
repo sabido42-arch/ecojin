@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 27-11-2026 a las 13:19:36
+-- Tiempo de generación: 19-12-2026 a las 16:28:53
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -129,26 +129,28 @@ CREATE TABLE `productos` (
   `precio` decimal(6,2) NOT NULL,
   `imagen` varchar(255) DEFAULT NULL,
   `stock` int(11) NOT NULL DEFAULT 0,
-  `id_categoria` int(11) NOT NULL
+  `id_categoria` int(11) NOT NULL,
+  `activo` tinyint(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 --
 -- Volcado de datos para la tabla `productos`
 --
 
-INSERT INTO `productos` (`id_producto`, `nombre`, `descripcion`, `precio`, `imagen`, `stock`, `id_categoria`) VALUES
-(1, 'Eco Jin óleo', 'Para muebles claros, reparador, restaurador, abrillantador', 17.55, 'ecojin_oleo_claro.jpg', 10, 1),
-(2, 'Fresh Atlantis', 'Fregasuelos efecto ambientador', 19.99, 'fregasuelos_azul_elixir.jpg', 8, 2),
-(3, 'Lavavajillas Chronos', 'Lavavajillas manual ultraconcentrado', 6.55, 'lavavajilla_chronos_black.jpg', 15, 2),
-(4, 'Pack 3 bolsas de basura', 'Tamaños 120L - 60 L - 30 L, iguales o combinadas', 13.95, 'bolsas_basura.jpg', 24, 2),
-(5, 'Detergente Laboncler', 'Líquido con fresco aroma marino', 16.45, 'detergente_laboncler.jpg', 22, 3),
-(6, 'Suavizante', 'Líquido con aroma a coco y vainilla', 16.45, 'suavizante_coco_vainilla.jpg', 18, 3),
-(7, 'Combo escobero', 'La mayor calidad de escobas para tu hogar', 25.25, 'combo_escobero.jpg', 19, 4),
-(8, 'Cubo plegable', 'Calidad increíble, resistencia a químicos, fácil y rápido de plegar', 11.00, 'cubo_plegable.jpg', 25, 4),
-(9, 'Bálsamo labial', 'Regenera, suaviza y nutre protegiendo tus labios', 4.51, 'balsamo_labial_frambuesa.jpg', 14, 6),
-(10, 'Jabón de aloe vera', 'Calma y repara', 8.95, 'jabon_aloe_vera.jpg', 19, 6),
-(11, 'Body Mist Acapulco Beach', 'Suavidad para tu piel', 9.00, 'body_mist_acapulco_beach.jpg', 27, 7),
-(12, 'Tramontanna White', 'Champú para mascotas de pelo blanco', 19.95, 'champu_perro_tramontanna_white.jpg', 22, 8);
+INSERT INTO `productos` (`id_producto`, `nombre`, `descripcion`, `precio`, `imagen`, `stock`, `id_categoria`, `activo`) VALUES
+(1, 'Eco Jin óleo', 'Para muebles claros, reparador, restaurador, abrillantador', 17.55, 'ecojin_oleo_claro.jpg', 10, 1, 1),
+(2, 'Fresh Atlantis', 'Fregasuelos efecto ambientador', 19.99, 'fregasuelos_azul_elixir.jpg', 8, 2, 1),
+(3, 'Lavavajillas Chronos', 'Lavavajillas manual ultraconcentrado', 6.55, 'lavavajilla_chronos_black.jpg', 15, 2, 1),
+(4, 'Pack 3 bolsas de basura', 'Tamaños 120L - 60 L - 30 L, iguales o combinadas', 13.95, 'bolsas_basura.jpg', 24, 2, 1),
+(5, 'Detergente Laboncler', 'Líquido con fresco aroma marino', 16.45, 'detergente_laboncler.jpg', 22, 3, 1),
+(6, 'Suavizante', 'Líquido con aroma a coco y vainilla', 16.45, 'suavizante_coco_vainilla.jpg', 18, 3, 1),
+(7, 'Combo escobero', 'La mayor calidad de escobas para tu hogar', 25.25, 'combo_escobero.jpg', 19, 4, 1),
+(8, 'Cubo plegable', 'Calidad increíble, resistencia a químicos, fácil y rápido de plegar', 11.00, 'cubo_plegable.jpg', 25, 4, 1),
+(9, 'Bálsamo labial', 'Regenera, suaviza y nutre protegiendo tus labios', 4.51, 'balsamo_labial_frambuesa.jpg', 14, 6, 1),
+(10, 'Jabón de aloe vera', 'Calma y repara', 8.95, 'jabon_aloe_vera.jpg', 19, 6, 1),
+(11, 'Body Mist Acapulco Beach', 'Suavidad para tu piel', 9.00, 'body_mist_acapulco_beach.jpg', 27, 7, 1),
+(12, 'Tramontanna White', 'Champú para mascotas de pelo blanco', 19.95, 'champu_perro_tramontanna_white.jpg', 22, 8, 1),
+(13, 'Crema solar Ecojin', 'Crema solar con alta protección 50+', 26.50, NULL, 25, 6, 1);
 
 -- --------------------------------------------------------
 
@@ -172,9 +174,9 @@ CREATE TABLE `usuarios` (
 --
 
 INSERT INTO `usuarios` (`id_usuario`, `nombre`, `apellidos`, `email`, `password`, `telefono`, `rol`, `fecha_registro`) VALUES
-(1, 'Ana', 'López García', 'ana@gmail.com', '$2y$10$vnJrALvelXsVghmDZg1/1.CBIyERc6fgL2TVzbGvkZJqusczqK4re', '600000001', 'cliente', '2026-11-16 13:43:20'),
-(2, 'Mary Carmen', 'Ruiz', 'admin@ecojin.com', '$2y$10$bDpIYf.7YMGSYZFZfeHZIOBE33/ho2VPEsIFNXR0bMTlg.qs3xKJO', '600000002', 'admin', '2026-11-17 10:29:36'),
-(3, 'Isabel', 'Molero', 'isabel@gmail.com', '$2y$10$gYP29JX1gnGPCHqmrk.ABeWcm1EConImryrVwM80yXVPpOfeew0ma', '600000003', 'cliente', '2026-11-24 16:53:14');
+(1, 'Ana', 'López García', 'ana@gmail.com', '$2y$10$vnJrALvelXsVghmDZg1/1.CBIyERc6fgL2TVzbGvkZJqusczqK4re', '658954512', 'cliente', '2026-11-16 13:43:20'),
+(2, 'Mary Carmen', 'Fuentes', 'admin@ecojin.com', '$2y$10$jQTrx8PeBQxbMX8vjFndLOCpV/X/G5OP3pxurELok1Ks0oNWPWo1K', '634712870', 'admin', '2026-11-17 10:29:36'),
+(3, 'Isabel', 'Molero', 'isabel@gmail.com', '$2y$10$gYP29JX1gnGPCHqmrk.ABeWcm1EConImryrVwM80yXVPpOfeew0ma', '680993791', 'cliente', '2026-11-24 16:53:14');
 
 --
 -- Índices para tablas volcadas
@@ -242,13 +244,13 @@ ALTER TABLE `pedidos`
 -- AUTO_INCREMENT de la tabla `productos`
 --
 ALTER TABLE `productos`
-  MODIFY `id_producto` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `id_producto` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT de la tabla `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `id_usuario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id_usuario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- Restricciones para tablas volcadas

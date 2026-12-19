@@ -29,6 +29,7 @@ CREATE TABLE productos (
     precio DECIMAL(6,2) NOT NULL,
     imagen VARCHAR(255),
     stock INT NOT NULL DEFAULT 0,
+    activo TINYINT(1) NOT NULL DEFAULT 1,
     id_categoria INT NOT NULL,
     FOREIGN KEY (id_categoria) REFERENCES categorias(id_categoria)
 );
