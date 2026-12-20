@@ -6,6 +6,8 @@
     require_once 'guardia.php';
 
     $errores = [];       // Aquí se guardan los errores que se produzcan
+    $tipos = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+
 
     // ¿Se ha pulsado el botón "Guardar producto"?
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -16,6 +18,9 @@
         $precio = trim($_POST['precio']);
         $stock = trim($_POST['stock']);
         $id_categoria = $_POST['id_categoria'];
+        // Imagen: obligatoria, máximo 2MB y que de verdad sea JPG, PNG o WEBP
+        $imagen = $_FILES['imagen'];
+
 
         // 1. Campos vacíos
         if ($nombre === '' || $descripcion === '' || $precio === '' || $stock === '' || $id_categoria === '') {
@@ -24,7 +29,7 @@
 
         // Nombre demasiado largo (en la BD caben 50 caracteres)
         if (mb_strlen($nombre) > 50) {
-            $errores[] = 'El nombre no puede tener más de 50 catacteres.';
+            $errores[] = 'El nombre no puede tener más de 50 caracteres.';
         }
 
         // 2. Precio que no sea un número o <= 0
@@ -36,12 +41,30 @@
         if (!ctype_digit($stock)) {
             $errores[] = 'El stock debe ser un número entero (0 o más).';
         }
+
+        if ($imagen['error'] !== UPLOAD_ERR_OK) {
+            $errores[] = 'Tienes que elegir una imagen.';
+        } elseif ($imagen['size'] > 2 * 1024 * 1024) {
+            $errores[] = 'La imagen no puede pesar más de 2 MB.';
+        } else {
+            // Miramos el archivo POR DENTRO: si no es una imagen, devuelve false
+            $info = getimagesize($imagen['tmp_name']);
+            if ($info === false || !isset($tipos[$info['mime']])) {
+                $errores[] = 'La imagen tiene que ser JPG, PNG O WEBP.';
+            }
+        }
+
         if (empty($errores)) {
+            // Le ponemos un nombre nuevo y único (así nadie elige el nombre ni pisa otra foto
+            $nombre_imagen = 'producto_' . uniqid() . '.' .
+                $tipos[$info['mime']];
+            // La movemos de la carpeta temporal a la de las fotos de productos
+            move_uploaded_file($imagen['tmp_name'], '../assets/img/productos/' . $nombre_imagen);
             // Preparamos el INSERT con huecos (?)
-            $sql = "INSERT INTO productos (nombre, descripcion, precio, stock, id_categoria)
-        VALUES (?, ?, ?, ?, ?)";
+            $sql = "INSERT INTO productos (nombre, descripcion, precio, stock, id_categoria, imagen)
+        VALUES (?, ?, ?, ?, ?, ?)";
             $consulta = $pdo->prepare($sql);
-            $consulta->execute([$nombre, $descripcion, $precio, $stock, $id_categoria]);
+            $consulta->execute([$nombre, $descripcion, $precio, $stock, $id_categoria, $nombre_imagen]);
 
             // Guardado: volvemos al listado (así si pulsa F5 no se guarda dos veces)
             header('Location: productos.php');
@@ -67,7 +90,7 @@
      </div>
  <?php endif; ?>
 
- <form method="post" action="producto_nuevo.php" class="formulario">
+ <form method="post" action="producto_nuevo.php" class="formulario" enctype="multipart/form-data">
 
      <label for="nombre">Nombre</label>
      <input type="text" id="nombre" name="nombre" maxlength="50" required>
@@ -88,6 +111,10 @@
              <option value="<?= $categoria['id_categoria'] ?>"><?= htmlspecialchars($categoria['nombre']) ?></option>
          <?php endforeach; ?>
      </select>
+
+     <label for="imagen">Imagen</label>
+     <input type="file" id="imagen" name="imagen" accept="image/jpeg, image/png, image/webp" required>
+
      <button type="submit">Guardar producto</button>
  </form>
 
