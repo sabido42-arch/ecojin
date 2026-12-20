@@ -34,6 +34,11 @@
             $errores[] = 'Todos los campos son obligatorios.';
         }
 
+        // Nombre demasiado largo (en la BD caben 50 caracteres)
+        if (mb_strlen($nombre) > 50) {
+            $errores[] = 'El nombre no puede tener más de 50 caracteres.';
+        }
+
         // 2. Precio que no sea un número o <= 0
         if (!is_numeric($precio) || $precio <= 0) {
             $errores[] = 'El precio debe ser un número mayor que 0.';
@@ -77,7 +82,7 @@
  <form method="post" action="producto_editar.php?id=<?= $id ?>" class="formulario">
 
      <label for="nombre">Nombre</label>
-     <input type="text" id="nombre" name="nombre" value="<?= htmlspecialchars($producto['nombre']) ?>" required>
+     <input type="text" id="nombre" name="nombre" maxlength="50" value="<?= htmlspecialchars($producto['nombre']) ?>" required>
 
      <label for="descripcion">Descripción</label>
      <textarea id="descripcion" name="descripcion" required><?= htmlspecialchars($producto['descripcion']) ?></textarea>
