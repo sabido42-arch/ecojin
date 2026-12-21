@@ -482,3 +482,12 @@ h1 {
     padding: 3px 10px;
     border-radius: 20px;
 }
+
+/* foto pequeña de producto en el panel */
+.miniatura {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    border-radius: 6px;
+    background: #fff;
+}

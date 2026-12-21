@@ -8,7 +8,7 @@
 require_once 'guardia.php';
 
 $sql = "SELECT productos.id_producto, productos.nombre, categorias.nombre AS categoria,
-productos.precio, productos.stock, productos.activo FROM productos 
+productos.precio, productos.stock, productos.activo, productos.imagen FROM productos 
 JOIN categorias ON productos.id_categoria = categorias.id_categoria
 ORDER BY productos.nombre";
 
@@ -28,6 +28,7 @@ require_once 'cabecera.php';
         <th>Stock</th>
         <th>Estado</th>
         <th>Acciones</th>
+        <th>Imagen</th>
     </tr>
     <?php foreach ($productos as $producto): ?>
         <!-- Una fila por producto; el estado se muestra 
@@ -44,6 +45,13 @@ require_once 'cabecera.php';
                     <input type="hidden" name="id_producto" value="<?= $producto['id_producto'] ?>">
                     <button type="submit"><?= $producto['activo'] == 1 ? 'Dar de baja' : 'Reactivar' ?></button>
                 </form>
+            </td>
+            <td><?php if ($producto['imagen']): ?>
+                    <img src="../assets/img/productos/<?= htmlspecialchars($producto['imagen']) ?>"
+                        alt="<?= htmlspecialchars($producto['nombre']) ?>" class="miniatura">
+                <?php else: ?>
+                    Sin Imagen
+                <?php endif; ?>
             </td>
         </tr>
     <?php endforeach; ?>
