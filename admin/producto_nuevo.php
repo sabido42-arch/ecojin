@@ -7,7 +7,7 @@
 
     $errores = [];       // Aquí se guardan los errores que se produzcan
     $tipos = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
-
+    $info = false;     // Datos de la imagen (los rellena getimagesize)
 
     // ¿Se ha pulsado el botón "Guardar producto"?
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {

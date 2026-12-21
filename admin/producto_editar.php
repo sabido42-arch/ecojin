@@ -18,6 +18,7 @@
     }
 
     $errores = [];       // Aquí se guardan los errores que se produzcan
+    $tipos = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
 
     // ¿Se ha pulsado el botón "Guardar cambios"?
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -28,6 +29,7 @@
         $precio = trim($_POST['precio']);
         $stock = trim($_POST['stock']);
         $id_categoria = $_POST['id_categoria'];
+        $imagen = $_FILES['imagen'];
 
         // 1. Campos vacíos
         if ($nombre === '' || $descripcion === '' || $precio === '' || $stock === '' || $id_categoria === '') {
@@ -48,12 +50,42 @@
         if (!ctype_digit($stock)) {
             $errores[] = 'El stock debe ser un número entero (0 o más).';
         }
+
+        $nombre_imagen = $producto['imagen'];
+
+        if ($imagen['error'] !== UPLOAD_ERR_NO_FILE) {
+            // Ha elegido una foto: la comprobamos igual que en el alta
+            if ($imagen['error'] !== UPLOAD_ERR_OK) {
+                $errores[] = 'No se ha podido subir la imagen.';
+            } elseif ($imagen['size'] > 2 * 1024 * 1024) {
+                $errores[] = 'La imagen no puede pesar más de 2MB.';
+            } else {
+                $info = getimagesize($imagen['tmp_name']);
+                if ($info === false || !isset($tipos[$info['mime']])) {
+                    $errores[] = 'La imagen tiene que ser JPG, PNG o WEBP.';
+                }
+            }
+        }
+
         if (empty($errores)) {
+
+            // Si ha subido una foto nueva: la guardamos y borramos la antigua
+            if ($imagen['error'] === UPLOAD_ERR_OK) {
+                $nombre_imagen = 'producto_' . uniqid() . '.' . $tipos[$info['mime']];
+                move_uploaded_file($imagen['tmp_name'], '../assets/img/productos/' . $nombre_imagen);
+
+                // Borramos el archivo viejo para no llenar la carpeta de fotos que no se usan
+                $vieja = '../assets/img/productos/' . $producto['imagen'];
+                if ($producto['imagen'] && file_exists($vieja)) {
+                    unlink($vieja);
+                }
+            }
+
             // Guardamos los cambios SOLO en este producto (WHERE)
             $sql = "UPDATE productos SET nombre = ?, descripcion = ?, precio = ?, 
-            stock = ?, id_categoria = ? WHERE id_producto = ?";
+            stock = ?, id_categoria = ?, imagen = ? WHERE id_producto = ?";
             $consulta = $pdo->prepare($sql);
-            $consulta->execute([$nombre, $descripcion, $precio, $stock, $id_categoria, $id]);
+            $consulta->execute([$nombre, $descripcion, $precio, $stock, $id_categoria, $nombre_imagen, $id]);
 
             // Guardado: volvemos al listado (así si pulsa F5 no se guarda dos veces)
             header('Location: productos.php');
@@ -79,7 +111,7 @@
      </div>
  <?php endif; ?>
 
- <form method="post" action="producto_editar.php?id=<?= $id ?>" class="formulario">
+ <form method="post" action="producto_editar.php?id=<?= $id ?>" class="formulario" enctype="multipart/form-data">
 
      <label for="nombre">Nombre</label>
      <input type="text" id="nombre" name="nombre" maxlength="50" value="<?= htmlspecialchars($producto['nombre']) ?>" required>
@@ -102,6 +134,16 @@
              </option>
          <?php endforeach; ?>
      </select>
+
+     <label for="imagen">Imagen</label>
+     <?php if ($producto['imagen']): ?>
+         <!-- Foto actual del producto -->
+         <img src="../assets/img/productos/<?= htmlspecialchars($producto['imagen']) ?>"
+             alt="<?= htmlspecialchars($producto['nombre']) ?>" class="miniatura">
+     <?php endif; ?>
+     <input type="file" id="imagen" name="imagen" accept="image/jpeg,image/png,image/webp">
+     <small class="pista">Déjalo vacío si no quieres cambiar la imagen.</small>
+
      <button type="submit">Guardar cambios</button>
  </form>
 
