@@ -94,8 +94,7 @@
     }
 
     // Categorías para rellenar el desplegable
-    $categorias = $pdo->query("SELECT id_categoria, 
- nombre FROM categorias ORDER BY nombre")->fetchAll();
+    $categorias = $pdo->query("SELECT id_categoria, nombre FROM categorias ORDER BY nombre")->fetchAll();
     require_once 'cabecera.php';
     ?>
  <h1>Editar producto</h1>
