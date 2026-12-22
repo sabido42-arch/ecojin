@@ -19,6 +19,7 @@
         <!-- Menú propio del panel -->
         <nav class="menu">
             <a href="productos.php">Productos</a>
+            <a href="pedidos.php">Pedidos</a>
             <a href="../index.php">Ver la tienda</a>
             <a href="../logout.php">Cerrar sesión</a>
         </nav>
