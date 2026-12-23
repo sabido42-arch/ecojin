@@ -15,13 +15,17 @@ $total = 0;
 
 // Recalculamos con los precios de la BD (no nos fiamos de lo que llega del navegador)
 foreach ($carrito as $id => $cantidad) {
-  $sql = "SELECT id_producto, nombre, precio, imagen FROM productos 
+  $sql = "SELECT id_producto, nombre, precio, precio_oferta, imagen FROM productos 
     WHERE id_producto= ? AND activo = 1";
   $consulta = $pdo->prepare($sql);
   $consulta->execute([$id]);
   $producto = $consulta->fetch();
   // Si el producto existe, calculamos su subtotal y lo sumamos al total
   if ($producto) {
+    // Si el producto está en oferta, cobramos el preicio de oferta
+    if ($producto['precio_oferta'] !== null) {
+      $producto['precio'] = $producto['precio_oferta'];
+    }
     $producto['cantidad'] = $cantidad;
     $producto['subtotal'] = $producto['precio'] * $cantidad;
     $total +=

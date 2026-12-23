@@ -266,6 +266,12 @@ h1 {
     font-size: 1.2rem;
 }
 
+.tarjeta .precio del {
+    color: #999;
+    font-size: 0.9rem;
+    font-weight: normal;
+}
+
 /* ===== Filtro de categorías ===== */
 .filtro-categorias {
     display: flex;

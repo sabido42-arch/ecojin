@@ -6,14 +6,14 @@ require_once 'config/conexion.php';
 if (isset($_GET['categoria'])) {
 
     // Han pulsado una categoría: solo los productos de esa categoría
-    $sql = "SELECT id_producto, nombre, precio, imagen FROM 
+    $sql = "SELECT id_producto, nombre, precio, precio_oferta, imagen FROM 
 productos WHERE id_categoria = ? AND activo = 1 ORDER BY nombre";
     $consulta = $pdo->prepare($sql);
     $consulta->execute([$_GET['categoria']]);
 } else {
 
     // No han pulsado ninguna (o han pulsado "Todas"): todos los productos
-    $sql = "SELECT id_producto, nombre, precio, imagen FROM productos 
+    $sql = "SELECT id_producto, nombre, precio, precio_oferta, imagen FROM productos 
     WHERE activo = 1 ORDER BY nombre";
     $consulta = $pdo->prepare($sql);
     $consulta->execute();
@@ -52,7 +52,15 @@ require_once 'includes/cabecera.php';
             <img src="assets/img/productos/<?= htmlspecialchars($producto['imagen']) ?>"
                 alt="<?= htmlspecialchars($producto['nombre']) ?>">
             <h3><?= htmlspecialchars($producto['nombre']) ?></h3>
-            <p class="precio"><?= number_format($producto['precio'], 2, ',', '.') ?> €</p>
+            <?php if ($producto['precio_oferta'] !== null): ?>
+                <p class="precio">
+                    <del><?= number_format($producto['precio'], 2, ',', '.') ?> €</del>
+                    <?= number_format($producto['precio_oferta'], 2, ',', '.') ?> €
+                </p>
+            <?php else: ?>
+                <p class="precio"><?= number_format($producto['precio'], 2, ',', '.') ?> €</p>
+            <?php endif; ?>
+
             <!-- Botón Añadir: envía el id del producto en un campo oculto -->
             <form method="post" action="anadir_carrito.php" class="form-carrito">
                 <input type="hidden" name="id_producto" value="<?= $producto['id_producto'] ?>">
