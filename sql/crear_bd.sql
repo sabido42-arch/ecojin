@@ -27,6 +27,7 @@ CREATE TABLE productos (
     nombre VARCHAR(50) NOT NULL,
     descripcion TEXT NOT NULL,
     precio DECIMAL(6,2) NOT NULL,
+    precio_oferta DECIMAL(6,2) NULL DEFAULT NULL,
     imagen VARCHAR(255),
     stock INT NOT NULL DEFAULT 0,
     activo TINYINT(1) NOT NULL DEFAULT 1,

@@ -27,11 +27,12 @@
         $nombre = trim($_POST['nombre']);
         $descripcion = trim($_POST['descripcion']);
         $precio = trim($_POST['precio']);
+        $precio_oferta = trim($_POST['precio_oferta']);
         $stock = trim($_POST['stock']);
         $id_categoria = $_POST['id_categoria'];
         $imagen = $_FILES['imagen'];
 
-        // 1. Campos vacíos
+        // Campos vacíos
         if ($nombre === '' || $descripcion === '' || $precio === '' || $stock === '' || $id_categoria === '') {
             $errores[] = 'Todos los campos son obligatorios.';
         }
@@ -41,12 +42,19 @@
             $errores[] = 'El nombre no puede tener más de 50 caracteres.';
         }
 
-        // 2. Precio que no sea un número o <= 0
+        // Precio que no sea un número o <= 0
         if (!is_numeric($precio) || $precio <= 0) {
             $errores[] = 'El precio debe ser un número mayor que 0.';
         }
 
-        // 3. Stock que no sea un número entero
+        //Oferta: opcional; si se rellena, tiene que ser más barataq que el precio
+        if ($precio_oferta === '') {
+            $precio_oferta = null;          //vacío = sin oferta (NULL es la BD)
+        } elseif (!is_numeric($precio_oferta) || $precio_oferta <= 0 || $precio_oferta >= $precio) {
+            $errores[] = 'La oferta tiene que ser mayor que 0 y menor que el precio.';
+        }
+
+        // Stock que no sea un número entero
         if (!ctype_digit($stock)) {
             $errores[] = 'El stock debe ser un número entero (0 o más).';
         }
@@ -82,10 +90,10 @@
             }
 
             // Guardamos los cambios SOLO en este producto (WHERE)
-            $sql = "UPDATE productos SET nombre = ?, descripcion = ?, precio = ?, 
+            $sql = "UPDATE productos SET nombre = ?, descripcion = ?, precio = ?, precio_oferta = ?, 
             stock = ?, id_categoria = ?, imagen = ? WHERE id_producto = ?";
             $consulta = $pdo->prepare($sql);
-            $consulta->execute([$nombre, $descripcion, $precio, $stock, $id_categoria, $nombre_imagen, $id]);
+            $consulta->execute([$nombre, $descripcion, $precio, $precio_oferta, $stock, $id_categoria, $nombre_imagen, $id]);
 
             // Guardado: volvemos al listado (así si pulsa F5 no se guarda dos veces)
             header('Location: productos.php');
@@ -120,6 +128,10 @@
 
      <label for="precio">Precio</label>
      <input type="number" step="0.01" min="0.01" id="precio" name="precio" value="<?= htmlspecialchars($producto['precio']) ?>" required>
+
+     <label for="precio_oferta">Precio de oferta</label>
+     <input type="number" step="0.01" min="0.01" id="precio_oferta" name="precio_oferta" value="<?= htmlspecialchars($producto['precio_oferta'] ?? '') ?>">
+     <samll class="pista">Déjalo vacío si no está en oferta.</samll>
 
      <label for="stock">Stock</label>
      <input type="number" min="0" id="stock" name="stock" value="<?= htmlspecialchars($producto['stock']) ?>" required>
