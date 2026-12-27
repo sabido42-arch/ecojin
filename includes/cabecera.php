@@ -19,6 +19,7 @@
         <nav class="menu">
             <a href="index.php">Inicio</a>
             <a href="catalogo.php">Productos</a>
+            <a href="ofertas.php">Ofertas</a>
             <a href="carrito.php"><span class="icono-carrito">🛒
                     <span class="contador"><?= array_sum($_SESSION['carrito'] ?? []) ?></span></span></a>
             <?php

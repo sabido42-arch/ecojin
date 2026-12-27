@@ -1,0 +1,50 @@
+<?php
+
+// ofertas.php: página pública con los productos en oferta
+require_once 'config/conexion.php';
+
+// Solo productos en oferta y que no están dados de baja
+$sql = "SELECT id_producto, nombre, precio, precio_oferta, imagen FROM productos 
+    WHERE precio_oferta IS NOT NULL AND activo = 1 ORDER BY nombre";
+$consulta = $pdo->prepare($sql);
+$consulta->execute();
+$productos = $consulta->fetchAll();
+
+require_once 'includes/cabecera.php';
+?>
+
+<h1>Ofertas</h1>
+<!-- Si no hay ningún producto en oferta, mostramos un aviso -->
+<?php if (empty($productos)): ?>
+    <p class="sin-productos">No hay productos en oferta.</p>
+<?php endif; ?>
+<!--Forma en la que se verán los productos-->
+<div class="catalogo">
+    <?php
+    foreach ($productos as $producto): ?>
+        <div class="tarjeta">
+            <img src="assets/img/productos/<?= htmlspecialchars($producto['imagen']) ?>"
+                alt="<?= htmlspecialchars($producto['nombre']) ?>">
+            <h3><?= htmlspecialchars($producto['nombre']) ?></h3>
+            <?php if ($producto['precio_oferta'] !== null): ?>
+                <p class="precio">
+                    <del><?= number_format($producto['precio'], 2, ',', '.') ?> €</del>
+                    <?= number_format($producto['precio_oferta'], 2, ',', '.') ?> €
+                </p>
+            <?php else: ?>
+                <p class="precio"><?= number_format($producto['precio'], 2, ',', '.') ?> €</p>
+            <?php endif; ?>
+
+            <!-- Botón Añadir: envía el id del producto en un campo oculto -->
+            <form method="post" action="anadir_carrito.php" class="form-carrito">
+                <input type="hidden" name="id_producto" value="<?= $producto['id_producto'] ?>">
+                <button type="submit">Añadir al carrito</button>
+            </form>
+
+        </div>
+    <?php endforeach; ?>
+</div>
+
+<?php
+require_once 'includes/pie.php';
+?>

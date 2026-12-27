@@ -8,7 +8,7 @@
 require_once 'guardia.php';
 
 $sql = "SELECT productos.id_producto, productos.nombre, categorias.nombre AS categoria,
-productos.precio, productos.stock, productos.activo, productos.imagen FROM productos 
+productos.precio, productos.precio_oferta, productos.stock, productos.activo, productos.imagen FROM productos 
 JOIN categorias ON productos.id_categoria = categorias.id_categoria
 ORDER BY productos.nombre";
 
@@ -25,6 +25,7 @@ require_once 'cabecera.php';
         <th>Nombre</th>
         <th>Categoría</th>
         <th>Precio</th>
+        <th>Precio oferta</th>
         <th>Stock</th>
         <th>Estado</th>
         <th>Acciones</th>
@@ -36,7 +37,17 @@ require_once 'cabecera.php';
         <tr>
             <td><?= htmlspecialchars($producto['nombre']) ?></td>
             <td><?= htmlspecialchars($producto['categoria']) ?></td>
-            <td><?= number_format($producto['precio'], 2, ',', '.') ?> €</td>
+            <td>
+                <?php if ($producto['precio_oferta'] !== null): ?>
+                    <del><?= number_format($producto['precio'], 2, ',', '.') ?>
+                        €</del><br>
+                    <strong><?= number_format($producto['precio_oferta'], 2, ',', '.') ?> €</strong>
+                <?php else: ?>
+                    <?= number_format($producto['precio'], 2, ',', '.') ?> €
+                <?php endif; ?>
+            </td>
+
+
             <td><?= $producto['stock'] ?></td>
             <td><?= $producto['activo'] == 1 ? 'Activo' : 'De baja' ?></td>
             <td><a href="producto_editar.php?id=<?= $producto['id_producto'] ?>">Editar</a>
