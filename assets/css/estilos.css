@@ -258,6 +258,20 @@ h1 {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     margin: 0 auto;
     text-align: center;
+    position: relative;
+}
+
+/* Letrero "Oferta" en la esquina superior izquierda */
+.etiqueta-oferta {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--verde);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 20px;
 }
 
 .tarjeta .precio {

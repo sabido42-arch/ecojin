@@ -49,6 +49,10 @@ require_once 'includes/cabecera.php';
     <?php
     foreach ($productos as $producto): ?>
         <div class="tarjeta">
+            <?php if ($producto['precio_oferta'] !== null): ?>
+                <!-- Letrero en la esquina si el producto está en oferta -->
+                <span class="etiqueta-oferta">Oferta</span>
+            <?php endif; ?>
             <img src="assets/img/productos/<?= htmlspecialchars($producto['imagen']) ?>"
                 alt="<?= htmlspecialchars($producto['nombre']) ?>">
             <h3><?= htmlspecialchars($producto['nombre']) ?></h3>
