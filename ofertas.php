@@ -1,6 +1,10 @@
 <?php
 
-// ofertas.php: página pública con los productos en oferta
+/**
+ * ofertas.php
+ * Lista todas las ofertas de la tienda.
+ */
+
 require_once 'config/conexion.php';
 
 // Solo productos en oferta y que no están dados de baja
