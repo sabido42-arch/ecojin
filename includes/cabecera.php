@@ -20,6 +20,11 @@
             <a href="index.php">Inicio</a>
             <a href="catalogo.php">Productos</a>
             <a href="ofertas.php">Ofertas</a>
+            <!-- Buscador: va por GET porque solo consulta, no cambia nada -->
+            <form method="get" action="buscar.php" class="buscador">
+                <input type="search" name="q" placeholder="Buscar productos..." required>
+                <button type="submit">🔍</button>
+            </form>
             <a href="carrito.php"><span class="icono-carrito">🛒
                     <span class="contador"><?= array_sum($_SESSION['carrito'] ?? []) ?></span></span></a>
             <?php
