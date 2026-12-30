@@ -35,6 +35,16 @@ CREATE TABLE productos (
     FOREIGN KEY (id_categoria) REFERENCES categorias(id_categoria)
 );
 
+-- Tabla favoritos
+CREATE TABLE favoritos (
+  id_favorito INT AUTO_INCREMENT PRIMARY KEY,
+  id_usuario INT NOT NULL,
+  id_producto INT NOT NULL,
+  UNIQUE (id_usuario, id_producto),
+  FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario),
+  FOREIGN KEY (id_producto) REFERENCES productos(id_producto)
+);
+
 -- Tabla pedidos
 CREATE TABLE pedidos (
     id_pedido INT AUTO_INCREMENT PRIMARY KEY,
