@@ -292,6 +292,19 @@ h1 {
     border-radius: 20px;
 }
 
+.form-favorito {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+}
+
+.form-favorito button {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
 .tarjeta .precio {
     color: var(--verde);
     font-weight: bold;

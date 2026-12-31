@@ -14,6 +14,15 @@ $consulta = $pdo->prepare($sql);
 $consulta->execute();
 $productos = $consulta->fetchAll();
 
+// Ids de los productos que esta clienta tiene en favoritos (vacío si no hay sesión)
+$mis_favoritos = [];
+if (isset($_SESSION['id_usuario'])) {
+    $sql = "SELECT id_producto FROM favoritos WHERE id_usuario = ?";
+    $consulta = $pdo->prepare($sql);
+    $consulta->execute([$_SESSION['id_usuario']]);
+    $mis_favoritos = $consulta->fetchAll(PDO::FETCH_COLUMN);
+}
+
 require_once 'includes/cabecera.php';
 ?>
 
@@ -27,6 +36,17 @@ require_once 'includes/cabecera.php';
     <?php
     foreach ($productos as $producto): ?>
         <div class="tarjeta">
+            <?php if ($producto['precio_oferta'] !== null): ?>
+                <!-- Letrero en la esquina si el producto está en oferta -->
+                <span class="etiqueta-oferta">Oferta</span>
+            <?php endif; ?>
+            <!-- Corazón de favoritos: lleno si ya es favorito, vacío si no -->
+            <form method="post" action="favorito.php" class="form-favorito">
+                <input type="hidden" name="id_producto" value="<?= $producto['id_producto'] ?>">
+                <button type="submit" title="Favoritos">
+                    <?= in_array($producto['id_producto'], $mis_favoritos) ? '❤️' : '🤍' ?>
+                </button>
+            </form>
             <img src="assets/img/productos/<?= htmlspecialchars($producto['imagen']) ?>"
                 alt="<?= htmlspecialchars($producto['nombre']) ?>">
             <h3><?= htmlspecialchars($producto['nombre']) ?></h3>
@@ -38,7 +58,6 @@ require_once 'includes/cabecera.php';
             <?php else: ?>
                 <p class="precio"><?= number_format($producto['precio'], 2, ',', '.') ?> €</p>
             <?php endif; ?>
-
             <!-- Botón Añadir: envía el id del producto en un campo oculto -->
             <form method="post" action="anadir_carrito.php" class="form-carrito">
                 <input type="hidden" name="id_producto" value="<?= $producto['id_producto'] ?>">
