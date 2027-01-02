@@ -9,7 +9,7 @@
 </footer>
 <!-- Aviso de cookies: sale abajo hasta que la clienta pulsa "Entendido" -->
 <div id="aviso-cookies" class="aviso-cookies">
-    <p>Usamos solo una cookie técnica para mantener tu sesión tu carrito.
+    <p>Usamos solo una cookie técnica para mantener tu sesión y tu carrito.
         No usamos cookies de publicidad ni de seguimiento.
         <a href="privacidad.php">Más información</a>
     </p>

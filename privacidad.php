@@ -13,7 +13,7 @@ require_once 'includes/cabecera.php';
     <h1>Política de privacidad y cookies</h1>
 
     <h2>Quién es la responsable</h2>
-    <p>Mary Carmen · Productos de limpieza ecológicos · C/ Sol, 19 · mary@ecojin.com</p>
+    <p>Mary Carmen · Productos de limpieza ecológicos · C/ Sol, 19 · mary@ecojin.com (datos de ejemplo)</p>
 
     <h2>Qué datos guardamos</h2>
     <p>Cuando creas una cuenta: nombre, apellidos, email, teléfono (opcional) y tu contraseña cifrada.
@@ -27,7 +27,7 @@ require_once 'includes/cabecera.php';
     <p>Mientras tengas tu cuenta. Los pedidos se conservan el tiempo que obliga la ley.</p>
 
     <h2>Tus derechos</h2>
-    <p>Puedes pedir ver, corregir o borrar tus datos, o limitar su uso, escribiendo a [Email de contacto].
+    <p>Puedes pedir ver, corregir o borrar tus datos, o limitar su uso, escribiendo a mary@ecojin.com (datos de ejemplo).
         Si crees que no los tratamos bien, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
 
     <h2>Cookies</h2>
