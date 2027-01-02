@@ -44,9 +44,11 @@
                     <?php endif; ?>
                     <a href="logout.php">Cerrar sesión</a>
                     <a href="mis_pedidos.php">Mis pedidos</a>
-                <?php else: ?>
-                    <a href="login.php">Iniciar sesión</a>
-                <?php endif; ?>
+                    <a href="mis_favoritos.php">Mis favoritos</a>
+                </span>
+            <?php else: ?>
+                <a href="login.php">Iniciar sesión</a>
+            <?php endif; ?>
         </nav>
     </header>
     <main>
