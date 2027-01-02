@@ -96,6 +96,38 @@ h1 {
     line-height: 1.6;
 }
 
+/* ===== Aviso de cookies ===== */
+.aviso-cookies {
+    position: fixed;
+    /* pegado a la ventana, no se mueve al hacer scroll */
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--verde-oscuro);
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.aviso-cookies a {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.aviso-cookies button {
+    background: #fff;
+    color: var(--verde-oscuro);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
 /* ===== Móvil ===== */
 @media (max-width: 700px) {
     .cabecera {
