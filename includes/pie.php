@@ -5,6 +5,7 @@
     <p>Mary Carmen · Productos de limpieza ecológicos</p>
     <p>Recogida en el local · Dirección · Horario</p>
     <p>&copy; 2026 Mary Carmen</p>
+    <p><a href="privacidad.php" class="enlace-pie">Privacidad y cookies</a></p>
 </footer>
 <!-- Aviso de cookies: sale abajo hasta que la clienta pulsa "Entendido" -->
 <div id="aviso-cookies" class="aviso-cookies">
